@@ -34,8 +34,8 @@ export const viewport: Viewport = {
 };
 
 // Marca <html> antes da pintura (evita flash de UI de web no app). O user-agent
-// carrega "NutrkApp/1 ios|android" (ver lib/native.ts). O NativeBridge repete
-// isso no client usando o bridge do Capacitor.
+// carrega "NutrkApp/2 ios|android" (ver lib/native.ts). O NativeBridge repete
+// isso no client (components/native/NativeBridge.tsx).
 const NATIVE_CLASS_SCRIPT = `(function(){var m=navigator.userAgent.match(/NutrkApp\\/\\d+ (ios|android)/);if(m){document.documentElement.classList.add("is-native","is-"+m[1])}})();`;
 
 export default function RootLayout({

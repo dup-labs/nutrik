@@ -104,13 +104,13 @@ export function SocialButtons({ flow, googleLabel = "continuar com Google" }: So
     setError("");
     const res = await startOAuth(provider, { flow });
     if (res.error) setError(res.error);
-    // web: a página já está saindo. nativo: o Browser abriu por cima; se a
+    // web: a página já está saindo. nativo: o login abriu por cima; se a
     // pessoa fechar sem logar, o botão precisa voltar a funcionar.
     setBusy(null);
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+    <div className={SOCIAL_CLASS} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <ErrorNote>{error}</ErrorNote>
       {APPLE_SIGNIN_ENABLED && (
         <AppleSignInButton onClick={() => go("apple")} disabled={busy !== null} />
@@ -150,6 +150,10 @@ export function SocialButtons({ flow, googleLabel = "continuar com Google" }: So
 // NEXT_PUBLIC_APPLE_SIGNIN=1. Obrigatório antes de publicar na App Store,
 // porque o app oferece login com Google (guideline 4.8).
 const APPLE_SIGNIN_ENABLED = process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1";
+// Sem Apple configurado, o app do iPhone fica só com e-mail (como m00d e polr):
+// sem Google lá, a guideline 4.8 não se aplica. Android e web seguem com Google.
+// A classe esconde por CSS (html.is-ios), antes de hidratar.
+const SOCIAL_CLASS = APPLE_SIGNIN_ENABLED ? undefined : "ios-hide";
 
 export function AppleSignInButton({
   onClick,
@@ -198,7 +202,7 @@ export function GoogleButton({
 
 export function OrDivider() {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "18px 0" }}>
+    <div className={SOCIAL_CLASS} style={{ display: "flex", alignItems: "center", gap: 12, margin: "18px 0" }}>
       <div style={{ flex: 1, height: 1, background: "var(--color-border)" }} />
       <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>ou</span>
       <div style={{ flex: 1, height: 1, background: "var(--color-border)" }} />

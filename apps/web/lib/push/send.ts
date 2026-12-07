@@ -1,8 +1,7 @@
 import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { apnsConfigured, fcmConfigured, pushConfigured } from "./config";
-import { sendApns } from "./apns";
-import { sendFcm } from "./fcm";
+import { pushConfigured } from "./config";
+import { sendExpo } from "./expo";
 import type { PushMessage } from "./types";
 
 /**
@@ -22,15 +21,12 @@ export async function sendPush(userId: string, msg: PushMessage): Promise<void> 
       .eq("user_id", userId);
     if (!data?.length) return;
 
-    const ios = data.filter((d) => d.platform === "ios").map((d) => d.token as string);
-    const android = data.filter((d) => d.platform === "android").map((d) => d.token as string);
+    const result = await sendExpo(
+      data.map((d) => d.token as string),
+      msg,
+    );
 
-    const results = await Promise.all([
-      ios.length && apnsConfigured() ? sendApns(ios, msg) : null,
-      android.length && fcmConfigured() ? sendFcm(android, msg) : null,
-    ]);
-
-    const invalid = results.flatMap((r) => r?.invalid ?? []);
+    const invalid = result.invalid;
     if (invalid.length) await admin.from("device_tokens").delete().in("token", invalid);
   } catch (e) {
     console.error("[push] falha ao enviar:", (e as Error).message);

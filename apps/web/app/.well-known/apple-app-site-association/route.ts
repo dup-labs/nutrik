@@ -4,8 +4,7 @@
 // /.well-known do matcher. A Apple busca via CDN dela
 // (app-site-association.cdn-apple.com), então mudanças levam horas pra valer.
 //
-// TEAM_ID: placeholder até existir a conta Apple Developer (10 caracteres,
-// em developer.apple.com → Membership). Ver docs/mobile/auth-setup.md.
+// TEAM_ID: time Apple da dup.lab (o mesmo do m00d, polr e pblshr).
 //
 // Regras de path (a ordem importa — a primeira que casa vence):
 //  - /auth/callback* NÃO abre o app. Esse link carrega um code PKCE cujo
@@ -15,9 +14,11 @@
 //  - /auth/confirm* abre o app: é token_hash, funciona em qualquer navegador
 //    (links de email de cadastro/recuperação caem direto no app).
 //  - /api/* e /.well-known/* nunca.
+//  - /pro/assinatura* nunca: é a volta do checkout do Stripe, que só existe
+//    no navegador (o app não vende nada).
 //  - o resto (convite, perfil, etc.) abre no app se instalado.
 
-const TEAM_ID = "TEAM_ID";
+const TEAM_ID = "MVK7V6WAN4";
 const APP_ID = `${TEAM_ID}.io.nutrk.app`;
 
 const aasa = {
@@ -28,6 +29,7 @@ const aasa = {
         components: [
           { "/": "/auth/callback*", exclude: true, comment: "PKCE: verifier no navegador de origem" },
           { "/": "/api/*", exclude: true },
+          { "/": "/pro/assinatura*", exclude: true, comment: "volta do Stripe: só no navegador" },
           { "/": "/.well-known/*", exclude: true },
           { "/": "/auth/confirm*", comment: "links de email (token_hash)" },
           { "/": "/*" },

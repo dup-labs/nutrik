@@ -176,7 +176,7 @@ button:active { transform: scale(0.97); }
 input, textarea { font-family: var(--font-interface); }
 
 /* ── app nativo (classes no <html>: is-native, is-ios, is-android) ──
-   Só vale dentro da casca Capacitor; o site web não muda. */
+   Só vale dentro da casca Expo (apps/mobile); o site web não muda. */
 html.is-native {
   overscroll-behavior: none; /* sem "elástico" que revela o fundo */
   -webkit-touch-callout: none; /* sem menu de pressionar em links/imagens */
@@ -214,6 +214,8 @@ html.is-native select {
 }
 /* faixa de assinatura / CTAs de compra: escondida no iOS antes mesmo de hidratar */
 html.is-native .native-hide { display: none !important; }
+/* login social no iPhone só com Sign in with Apple ligado (ver components/auth/fields.tsx) */
+html.is-ios .ios-hide { display: none !important; }
 
 /* ── shell do paciente: trilho no desktop, bottom nav no mobile ── */
 .pac-sidebar { display: none; }

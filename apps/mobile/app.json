@@ -1,0 +1,121 @@
+{
+  "expo": {
+    "name": "nūtrk",
+    "slug": "nutrk",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "io.nutrk.app",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#ffffff",
+    "ios": {
+      "bundleIdentifier": "io.nutrk.app",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "appleTeamId": "MVK7V6WAN4",
+      "associatedDomains": [
+        "applinks:app.nutrk.io"
+      ],
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "pt-BR",
+        "CFBundleAllowMixedLocalizations": true,
+        "NSCameraUsageDescription": "O nūtrk usa a câmera quando você tira uma foto da refeição ou do check-in.",
+        "NSPhotoLibraryUsageDescription": "O nūtrk usa suas fotos quando você escolhe uma imagem da refeição, do check-in ou do perfil.",
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait"
+        ]
+      }
+    },
+    "android": {
+      "package": "io.nutrk.app",
+      "versionCode": 1,
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "app.nutrk.io",
+              "pathPrefix": "/auth/confirm"
+            },
+            {
+              "scheme": "https",
+              "host": "app.nutrk.io",
+              "pathPrefix": "/amigos/entrar"
+            },
+            {
+              "scheme": "https",
+              "host": "app.nutrk.io",
+              "pathPrefix": "/refeicoes"
+            },
+            {
+              "scheme": "https",
+              "host": "app.nutrk.io",
+              "pathPrefix": "/treino"
+            },
+            {
+              "scheme": "https",
+              "host": "app.nutrk.io",
+              "pathPrefix": "/consultas"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-web-browser",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#fe5f33"
+        }
+      ],
+      "./plugins/withUploadSigning"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "webUrl": "https://app.nutrk.io",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "868638b9-9ac7-453e-b3f8-c2e8793e9bbe"
+      }
+    },
+    "owner": "obrunodup"
+  }
+}

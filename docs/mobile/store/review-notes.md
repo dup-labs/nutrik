@@ -25,7 +25,7 @@ HOW TO TEST
 6. Professional account: patients list, plan editing, messages, agenda.
 
 IN-APP PURCHASE / PAYMENTS
-The app offers no in-app purchases and sells nothing to patients; it is free for patients. Professionals (nutritionists/personal trainers) hold a B2B subscription to the professional dashboard, contracted and managed outside the app on our website (billing by Asaas, a Brazilian payment processor). In the iOS app there is no price, no purchase button, no link and no call to action to buy or to leave the app to pay (Guideline 3.1.1). Professionals who already have an account simply sign in. Per 3.1.3(b)/(c), this is a multiplatform/B2B service where the user already holds an account paid for outside the app. If you consider that insufficient, please tell us exactly what you need and we will adjust before rejecting.
+The app offers no in-app purchases and sells nothing to patients; it is free for patients. Professionals (nutritionists/personal trainers) hold a B2B subscription to the professional dashboard, contracted and managed outside the app on our website (billing by Stripe). In the iOS app there is no price, no purchase button, no link and no call to action to buy or to leave the app to pay (Guideline 3.1.1). Professionals who already have an account simply sign in. Per 3.1.3(b)/(c), this is a multiplatform/B2B service where the user already holds an account paid for outside the app. If you consider that insufficient, please tell us exactly what you need and we will adjust before rejecting.
 
 PRIVACY
 Privacy policy: https://app.nutrk.io/privacidade · Terms: https://app.nutrk.io/termos · Account deletion page: https://app.nutrk.io/excluir-conta
@@ -44,13 +44,13 @@ Contact: app@nutrk.io
 
 - **App access:** "Restricted. Instruções:" mesmas credenciais de paciente e profissional acima + passo a passo 1 a 6 (em inglês ou português).
 - **Funcionalidades de saúde:** sem Health Connect, ver `play-health-declaration.md`.
-- **Pagamentos (política de Payments):** o app Android também não vende nada ao paciente. A assinatura B2B do profissional é contratada fora do app, sem botão de compra no app Android. Pela política do Google Play, serviços vendidos fora do app e consumidos pelo profissional como acesso a conta já existente não exigem Play Billing enquanto não há compra de bem digital dentro do app. **Decisão pendente:** o web atual mostra tela de assinatura do Asaas; no Android a mesma regra do iOS (sem CTA) é a opção mais segura e mantém a casca idêntica. O contrato do Capacitor já prevê isso para iOS; aplicar também ao Android para a primeira submissão.
+- **Pagamentos (política de Payments):** o app Android também não vende nada ao paciente. A assinatura B2B do profissional é contratada fora do app, sem botão de compra no app Android. Pela política do Google Play, serviços vendidos fora do app e consumidos pelo profissional como acesso a conta já existente não exigem Play Billing enquanto não há compra de bem digital dentro do app. **Decidido:** no Android vale a mesma regra do iOS (sem preço, sem CTA, sem link de compra), como no m00d, polr e pblshr.
 - **Segurança de dados e exclusão:** URL de exclusão `https://app.nutrk.io/excluir-conta`.
 
 ## Por que não há IAP (argumento)
 
 1. O paciente (usuário principal do app) não paga nada.
-2. O profissional contrata uma ferramenta de trabalho (software B2B) no site, por assinatura com cobrança do Asaas; o app é um cliente da conta que ele já tem.
+2. O profissional contrata uma ferramenta de trabalho (software B2B) no site, por assinatura com cobrança pelo Stripe; o app é um cliente da conta que ele já tem.
 3. Guideline **3.1.1**: o app não oferece compra por outros meios nem direciona o usuário a pagar fora (nenhum botão, link ou preço no iOS).
 4. Guideline **3.1.3(b) Multiplatform Services** e **3.1.3(c) Enterprise Services** dão cobertura parcial a esse modelo (acesso a conta contratada fora). Atenção: 3.1.3(c) fala em venda a organizações para seus funcionários/alunos e 3.1.3(b) em exigir IAP se vender dentro do app; o profissional autônomo é o ponto mais discutível. Esta é a fragilidade do enquadramento.
 

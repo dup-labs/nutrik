@@ -12,7 +12,7 @@
 | App segue a política Families? | Não. Público: maiores de 18 |
 | Validação independente de segurança (MASA)? | Não |
 
-"Compartilhar" no Google = transferir a terceiros. Provedores que tratam em nosso nome (Supabase, Vercel, Resend) como service providers **não** contam como compartilhamento. Compartilhamento com o profissional vinculado é ação iniciada pelo usuário, dentro do próprio serviço: também não declarar como "compartilhado". Asaas recebe dados do profissional para cobrança como processador de pagamento: tratar como service provider; confirmar com o jurídico.
+"Compartilhar" no Google = transferir a terceiros. Provedores que tratam em nosso nome (Supabase, Vercel, Resend) como service providers **não** contam como compartilhamento. Compartilhamento com o profissional vinculado é ação iniciada pelo usuário, dentro do próprio serviço: também não declarar como "compartilhado". Stripe recebe dados do profissional para cobrança como processador de pagamento: tratar como service provider; confirmar com o jurídico.
 
 ## Seção 2: tipos de dados
 
@@ -32,7 +32,7 @@ Legenda: C = coletado, S = compartilhado, Obrig. = obrigatório/opcional, Finali
 | Mensagens: e-mails, SMS | Não | | | |
 | Atividade no app: Outro conteúdo gerado pelo usuário | Sim | Não | Opcional | Funcionalidade (observações, pedidos de troca, notas do profissional) |
 | IDs de dispositivo ou outros: ID do dispositivo | Sim, quando o push entrar (token FCM) | Não | Obrigatório p/ receber push | Funcionalidade |
-| Informações financeiras | Não coletado pelo app | | | Pagamento do profissional ocorre no Asaas, fora do app Android também |
+| Informações financeiras | Não coletado pelo app | | | Pagamento do profissional ocorre no Stripe, fora do app Android também |
 | Localização | Não | | | |
 | Contatos | Não | | | |
 | Calendário | Não | | | |

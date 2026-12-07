@@ -8,7 +8,7 @@
 // no array. Ver docs/mobile/auth-setup.md.
 //
 // Ao contrário do AASA, aqui não há regra de path: quais paths abrem o app é
-// decidido pelos intent-filters do AndroidManifest (casca). Lá, /auth/callback
+// decidido pelos intent-filters (apps/mobile/app.json → android.intentFilters). Lá, /auth/callback
 // NÃO deve entrar (mesmo motivo do AASA).
 
 const assetlinks = [

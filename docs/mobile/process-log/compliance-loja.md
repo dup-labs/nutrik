@@ -20,7 +20,7 @@ Matéria-prima do playbook "web para app nas lojas". Cada etapa tem **Genérico*
 - **Tempo/esforço (estimado):** 1,5 h.
 - **Travou em / pegadinha:** a rota precisa estar fora do login no middleware (já estava). O Google pede URL que não seja PDF e acessível sem geofence. Link da política precisa estar também dentro do app.
 - **Genérico:** estrutura mínima de política LGPD: controlador, dados por categoria, finalidade e base legal (art. 7 e art. 11 para saúde, com consentimento), compartilhamento e operadores, retenção, exclusão, direitos (art. 18), encarregado, menores, alterações. Termos: uso, limite do app (não substitui profissional), papel de terceiros (profissional), assinatura, conduta/UGC, encerramento, foro. Sempre passar por advogado.
-- **Específico:** profissional vinculado vê os registros do paciente; turma só vê pontuação diária; assinatura B2B do profissional via Asaas; idade mínima 18 (decisão nossa, mais simples que tratar menor com saúde e chat, art. 14 LGPD).
+- **Específico:** profissional vinculado vê os registros do paciente; turma só vê pontuação diária; assinatura B2B do profissional via Stripe; idade mínima 18 (decisão nossa, mais simples que tratar menor com saúde e chat, art. 14 LGPD).
 
 ## 3. Pesquisa das regras atuais das lojas (2026-10)
 
@@ -52,7 +52,7 @@ Matéria-prima do playbook "web para app nas lojas". Cada etapa tem **Genérico*
 - **Tempo/esforço (estimado):** 1,5 h.
 - **Travou em / pegadinha:** o enquadramento B2B é frágil (3.1.3(c) pensa em empresas e funcionários; profissional autônomo é zona cinzenta). Não vendi como garantido.
 - **Genérico:** modelo para qualquer SaaS web com conta paga fora: app grátis para quem usa, zero CTA/preço/link de compra no iOS, login de contas existentes, explicar no review notes, e ter plano B (remover a área paga do iOS, pagamento externo regional, ou IAP).
-- **Específico:** pacientes não pagam; só profissionais, via Asaas.
+- **Específico:** pacientes não pagam; só profissionais, via Stripe.
 
 ## 7. Checklist de submissão
 

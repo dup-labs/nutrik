@@ -138,8 +138,8 @@ export default function PrivacidadePage() {
         <LI>Stripe: cobrança da assinatura dos profissionais.</LI>
         <LI>Google e Apple: login social, se você escolher usá-lo.</LI>
         <LI>
-          Firebase Cloud Messaging (Google) e Apple Push Notification service:
-          entrega de notificações push no celular.
+          Expo, Firebase Cloud Messaging (Google) e Apple Push Notification
+          service: entrega de notificações push no celular.
         </LI>
       </UL>
       <P>

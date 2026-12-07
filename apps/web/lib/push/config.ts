@@ -1,24 +1,12 @@
-// Envs de push. Tudo opcional: sem env, sendPush vira no-op (igual o Asaas).
+// Push pela Expo Push API (mesmo caminho do pblshr). Os tokens que a casca
+// registra são "ExponentPushToken[...]"; a Expo entrega pelo FCM (Android) e
+// pelo APNs (iOS) com as credenciais guardadas no projeto @obrunodup/nutrk do
+// EAS — nenhuma chave da Apple ou do Firebase mora aqui.
 //
-// Android (FCM HTTP v1):
-//   FCM_SERVICE_ACCOUNT_JSON  JSON inteiro da service account (uma linha)
-// iOS (APNs, token-based):
-//   APNS_KEY_P8     conteúdo da chave .p8 (aceita "\n" literal)
-//   APNS_KEY_ID     Key ID da chave
-//   APNS_TEAM_ID    Team ID Apple
-//   APNS_BUNDLE_ID  default io.nutrk.app
-//   APNS_ENV        "production" | "sandbox" (default: production se NODE_ENV=production)
+//   EXPO_ACCESS_TOKEN  opcional: só se o "enhanced push security" for ligado no EAS
 
-export function fcmConfigured(): boolean {
-  return Boolean(process.env.FCM_SERVICE_ACCOUNT_JSON);
-}
-
-export function apnsConfigured(): boolean {
-  return Boolean(
-    process.env.APNS_KEY_P8 && process.env.APNS_KEY_ID && process.env.APNS_TEAM_ID,
-  );
-}
+export const EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send";
 
 export function pushConfigured(): boolean {
-  return fcmConfigured() || apnsConfigured();
+  return true;
 }

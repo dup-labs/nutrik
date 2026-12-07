@@ -27,7 +27,7 @@ Mapeamento feito lendo `lib/types.ts`, migrations, `lib/actions.ts` e `app/(auth
 | User Content | Other User Content | **Sim** | mensagens de chat com profissional e da turma, observações em refeição, pedidos de troca, notas internas do profissional | App Functionality |
 | Identifiers | User ID | **Sim** | uuid do Supabase, username | App Functionality |
 | Identifiers | Device ID | **Sim (quando o push entrar)** | token APNs/FCM | App Functionality |
-| Financial Info | Payment Info / Other Financial Info | Não pelo app | pagamento do profissional é processado pelo Asaas, fora do app; o nūtrk não armazena cartão. CPF/CNPJ vai ao Asaas | |
+| Financial Info | Payment Info / Other Financial Info | Não pelo app | pagamento do profissional é processado pelo Stripe, fora do app; o nūtrk não armazena cartão | |
 | Sensitive Info | Sensitive Info | Avaliar | Apple define como raça, religião, orientação etc. Nada disso é coletado. Dados de saúde ficam em Health. | |
 | Usage Data | Product Interaction | **Não** (sem analytics hoje) | se entrar PostHog/GA etc., marcar e rever | |
 | Diagnostics | Crash/Performance Data | **Não** (sem SDK de crash hoje) | logs de servidor da Vercel têm IP; ver "decisão" abaixo | |

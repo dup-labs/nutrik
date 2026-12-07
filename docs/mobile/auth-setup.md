@@ -1,3 +1,7 @@
+> Atualização 2026-12-07: a casca agora é Expo (ver `ARCHITECTURE.md`). Onde este
+> arquivo diz "Browser" do Capacitor, leia "sessão de login do sistema"
+> (`WebBrowser.openAuthSessionAsync`). O resto (Supabase, redirect URLs, templates) vale igual.
+
 # nūtrk mobile — configuração de auth fora do código
 
 > O que alguém precisa clicar em painéis (Supabase, Apple, Google) pra o login
@@ -170,12 +174,12 @@ Na casca (agente da casca/integrador):
 
 - [ ] Web, desktop: Google e Apple → cai na home / `/anamnese` / `/cadastro?completar=1`.
 - [ ] Web, Safari iPhone **com o app instalado**: Google → não pode abrir o app no meio.
-- [ ] App iOS: Google → Browser abre, loga, Browser fecha, webview logado.
+- [ ] App Android: Google → tela de login do sistema abre, loga, fecha, webview logado. (No iPhone o login social só aparece com `NEXT_PUBLIC_APPLE_SIGNIN=1`.)
 - [ ] App iOS: Apple → idem; testar "ocultar meu email".
 - [ ] App iOS: Apple, conta nova → `/cadastro?completar=1` pede o nome (a
       Apple não manda nome pelo OAuth).
 - [ ] App Android: Google e Apple (Apple no Android é OAuth puro, normal).
 - [ ] App: `/pro/cadastro` → Google/Apple → `/pro/cadastro` logado (flow=pro preservado).
-- [ ] App: fechar o Browser sem logar → botões voltam a funcionar.
+- [ ] App: fechar a tela de login sem logar → botões voltam a funcionar.
 - [ ] App: recuperar senha → abrir o email no Mail → link abre o app (ou o
       Safari) e chega em `/redefinir` logado.
