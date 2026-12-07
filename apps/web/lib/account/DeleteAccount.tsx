@@ -28,9 +28,9 @@ const COPY = {
     items: [
       "seu perfil profissional, código de convite e vídeos de exercício",
       "vínculos com seus pacientes, mensagens, consultas e notas internas",
-      "sua assinatura é cancelada no Asaas, sem novas cobranças",
+      "sua assinatura é cancelada na hora, sem novas cobranças",
     ],
-    note: "seus pacientes mantêm os próprios dados e os planos que você montou pra eles, só que sem seu nome. cobranças já pagas ficam guardadas pelo Asaas pelo prazo fiscal.",
+    note: "seus pacientes mantêm os próprios dados e os planos que você montou pra eles, só que sem seu nome. cobranças já pagas ficam guardadas pelo Stripe pelo prazo fiscal.",
   },
 } as const;
 

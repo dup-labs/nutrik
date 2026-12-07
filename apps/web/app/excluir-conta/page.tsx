@@ -80,7 +80,7 @@ export default async function ExcluirContaPage({
       <ul style={ul}>
         <li>
           <strong>registros de cobrança de profissionais</strong> (pagamentos,
-          CPF/CNPJ e dados fiscais) ficam com o Asaas, nosso processador de
+          faturas e dados fiscais) ficam com o Stripe, nosso processador de
           pagamento, por até 5 anos, por obrigação legal e fiscal. não usamos
           esses dados pra mais nada;
         </li>

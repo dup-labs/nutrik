@@ -63,7 +63,7 @@ export default function TermosPage() {
         <LI>
           <B>assinatura.</B> o uso da área do profissional tem um período de
           teste de 14 dias e depois uma assinatura mensal ou anual, cobrada
-          pelo Asaas. os valores e condições vigentes são os apresentados no
+          pelo Stripe. os valores e condições vigentes são os apresentados no
           momento da contratação, no site app.nutrk.io. a contratação e o
           gerenciamento da assinatura acontecem fora do aplicativo de celular.
           o cancelamento vale ao fim do período já pago, sem reembolso

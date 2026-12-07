@@ -4,7 +4,7 @@
 // "pra frente": cada passo é idempotente, então se algo quebra no meio o usuário
 // só tenta de novo (a sessão continua válida até o último passo).
 //   1. sessão + confirmação digitada
-//   2. cancela a assinatura no Asaas (se profissional e não cancelada) — antes
+//   2. cancela a assinatura no Stripe na hora (se profissional) — antes
 //      de apagar qualquer coisa, pra nunca sobrar cobrança sem conta
 //   3. apaga as fotos do Storage (bucket nutrk-photos, pasta <userId>/)
 //   4. nutrk.delete_account_data(): dados do schema (ver migration 20261014_03)
@@ -15,7 +15,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { asaasConfigured, cancelAsaasSubscription } from "@/lib/billing/asaas";
+import { cancelNowForDeletion } from "@/lib/billing/service";
 import { isAppleUser } from "./apple";
 import { revokeAppleToken } from "./apple-revoke";
 import { CONFIRM_WORD, DELETED_REDIRECT, normalizeConfirm } from "./shared";
@@ -97,23 +97,8 @@ export async function deleteAccount(input: {
       .eq("user_id", user.id)
       .maybeSingle();
     if (pro) {
-      const { data: sub } = await admin
-        .from("professional_subscriptions")
-        .select("asaas_subscription_id, status")
-        .eq("professional_id", pro.id)
-        .maybeSingle();
-      if (sub?.asaas_subscription_id && sub.status !== "canceled") {
-        if (!asaasConfigured()) {
-          // sem como cancelar = risco de cobrar quem já foi embora; não segue
-          throw new Error("asaas não configurado com assinatura ativa");
-        }
-        try {
-          await cancelAsaasSubscription(sub.asaas_subscription_id);
-        } catch (err) {
-          // 404 = já não existe no Asaas; qualquer outro erro interrompe
-          if (!(err instanceof Error && err.message.includes("→ 404"))) throw err;
-        }
-      }
+      // sem como cancelar = risco de cobrar quem já foi embora: lança e não segue
+      await cancelNowForDeletion(pro.id);
     }
   } catch (err) {
     console.error("[account] cancelar assinatura:", err);

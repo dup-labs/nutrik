@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { Card, PrimaryButton } from "@/components/ui";
 import {
   cancelSubscription,
-  refreshSubscriptionStatus,
+  openBillingPortal,
+  reactivateSubscription,
   startSubscription,
 } from "@/lib/billing/actions";
 import { haptic } from "@/lib/haptics";
@@ -16,96 +17,111 @@ import type { EntitlementState } from "@/lib/billing/entitlement";
 const HEADLINE: Record<EntitlementState, { title: string; sub: string }> = {
   exempt: { title: "conta liberada", sub: "sua conta tem acesso livre, sem cobrança. aproveita 💚" },
   active: { title: "assinatura ativa", sub: "seu painel está liberado. obrigado por fazer parte!" },
-  trial: { title: "período de teste", sub: "teste tudo à vontade. assine quando quiser pra não perder o acesso." },
-  past_due: { title: "pagamento pendente", sub: "sua última cobrança venceu. regulariza pra manter o acesso." },
+  trial: { title: "período de teste", sub: "teste tudo à vontade, sem cartão." },
+  past_due: { title: "pagamento pendente", sub: "não conseguimos cobrar seu cartão. atualiza pra manter o acesso." },
   canceled: { title: "assinatura cancelada", sub: "seu acesso segue até o fim do período já pago." },
   blocked: { title: "seu teste acabou", sub: "assina pra continuar cuidando dos seus pacientes." },
 };
+
+type Busy = "start" | "portal" | "cancel" | "resume" | null;
+
+const ghostButton = {
+  height: 38,
+  padding: "0 16px",
+  borderRadius: "var(--radius-pill)",
+  border: "1px solid var(--color-border-strong)",
+  background: "transparent",
+  fontSize: 13,
+  fontWeight: 600,
+  cursor: "pointer",
+  color: "var(--color-text-secondary)",
+} as const;
+
+const linkButton = {
+  height: 38,
+  padding: "0 16px",
+  borderRadius: "var(--radius-pill)",
+  border: "none",
+  background: "transparent",
+  fontSize: 13,
+  cursor: "pointer",
+  color: "var(--color-text-muted)",
+  textDecoration: "underline",
+  textUnderlineOffset: 3,
+} as const;
 
 export function AssinaturaClient({
   state,
   trialDaysLeft,
   periodEnd,
   currentPlan,
+  hasCustomer,
   prices,
   savingsPct,
+  justSubscribed,
 }: {
   state: EntitlementState;
   trialDaysLeft: number;
   periodEnd: string | null;
   currentPlan: BillingPlan | null;
+  hasCustomer: boolean;
   prices: { monthly: number; yearly: number };
   savingsPct: number;
+  justSubscribed: boolean;
 }) {
   const router = useRouter();
   const [plan, setPlan] = useState<BillingPlan>(currentPlan ?? "monthly");
-  const [cpfCnpj, setCpfCnpj] = useState("");
-  const [busy, setBusy] = useState<"start" | "cancel" | "refresh" | null>(null);
+  const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(
+    justSubscribed && (state === "active" || state === "trial")
+      ? state === "active"
+        ? "assinatura confirmada! seu painel está liberado 🎉"
+        : "recebemos sua assinatura. a confirmação chega em instantes."
+      : null,
+  );
   const [confirmCancel, setConfirmCancel] = useState(false);
 
-  const hasSubscription = currentPlan !== null;
-  const showPlans = state !== "exempt";
-  const showSubscribe = state === "trial" || state === "blocked" || state === "canceled";
-  const showPending = hasSubscription && (state === "trial" || state === "blocked");
-
+  const showSubscribe = state === "trial" || state === "blocked" || (state === "canceled" && !hasCustomer);
   const periodEndLabel = periodEnd ? new Date(periodEnd).toLocaleDateString("pt-BR") : null;
 
-  async function handleSubscribe() {
-    if (busy) return;
+  async function run<T extends { ok: boolean; error?: string }>(kind: Busy, fn: () => Promise<T>) {
+    if (busy) return null;
     setError(null);
     setNotice(null);
-    setBusy("start");
-    const res = await startSubscription({ plan, cpfCnpj });
+    setBusy(kind);
+    const res = await fn();
     setBusy(null);
     if (!res.ok) {
       setError(res.error ?? "algo deu errado. tenta de novo?");
-      return;
+      return null;
     }
-    if (res.invoiceUrl) {
-      window.location.href = res.invoiceUrl;
-    } else {
-      setNotice("assinatura criada! a fatura está sendo gerada — clica em “verificar pagamento” em instantes.");
-      router.refresh();
-    }
+    return res;
   }
 
-  async function handleRefresh() {
-    if (busy) return;
-    setError(null);
-    setNotice(null);
-    setBusy("refresh");
-    const res = await refreshSubscriptionStatus();
-    setBusy(null);
-    if (!res.ok) {
-      setError(res.error ?? "algo deu errado. tenta de novo?");
-      return;
-    }
-    if (res.status === "active") {
-      haptic("success");
-      setNotice("pagamento confirmado! seu painel está liberado 🎉");
-      router.refresh();
-    } else if (res.openInvoiceUrl) {
-      setNotice("ainda não identificamos o pagamento. a fatura segue aberta:");
-      window.open(res.openInvoiceUrl, "_blank");
-    } else {
-      setNotice("ainda não identificamos o pagamento. se você acabou de pagar, espera uns minutos e verifica de novo.");
-    }
+  async function handleSubscribe() {
+    const res = await run("start", () => startSubscription({ plan }));
+    if (res?.url) window.location.href = res.url;
+  }
+
+  async function handlePortal() {
+    const res = await run("portal", openBillingPortal);
+    if (res?.url) window.location.href = res.url;
   }
 
   async function handleCancel() {
-    if (busy) return;
-    setError(null);
-    setBusy("cancel");
-    const res = await cancelSubscription();
-    setBusy(null);
+    const res = await run("cancel", cancelSubscription);
     setConfirmCancel(false);
-    if (!res.ok) {
-      setError(res.error ?? "algo deu errado. tenta de novo?");
-      return;
-    }
+    if (!res) return;
     setNotice("assinatura cancelada. seu acesso segue até o fim do período pago.");
+    router.refresh();
+  }
+
+  async function handleResume() {
+    const res = await run("resume", reactivateSubscription);
+    if (!res) return;
+    haptic("success");
+    setNotice("assinatura reativada 🎉");
     router.refresh();
   }
 
@@ -139,9 +155,6 @@ export function AssinaturaClient({
               -{savingsPct}%
             </span>
           )}
-          {currentPlan === p && hasSubscription && state !== "canceled" && (
-            <span style={{ fontSize: 11, color: "var(--color-text-muted)" }}>plano atual</span>
-          )}
         </div>
         <div style={{ marginTop: 6, fontFamily: "var(--font-data)", fontWeight: 700, fontSize: 24 }}>
           {formatBRL(price)}
@@ -169,37 +182,27 @@ export function AssinaturaClient({
         <Card style={{ padding: "18px 20px", marginBottom: 20 }}>
           <div style={{ fontSize: 13, color: "var(--color-text-secondary)" }}>
             plano <b>{currentPlan === "yearly" ? "anual" : "mensal"}</b>
-            {periodEndLabel ? ` · próximo período até ${periodEndLabel}` : ""}
+            {periodEndLabel ? ` · próxima cobrança em ${periodEndLabel}` : ""}
           </div>
           <div style={{ marginTop: 14, display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <button
-              onClick={handleRefresh}
-              disabled={busy !== null}
-              style={{ height: 38, padding: "0 16px", borderRadius: "var(--radius-pill)", border: "1px solid var(--color-border-strong)", background: "transparent", fontSize: 13, fontWeight: 600, cursor: "pointer", color: "var(--color-text-secondary)" }}
-            >
-              {busy === "refresh" ? "verificando…" : "verificar pagamento"}
+            <button onClick={handlePortal} disabled={busy !== null} style={ghostButton}>
+              {busy === "portal" ? "abrindo…" : "cartão e faturas"}
             </button>
             {confirmCancel ? (
               <>
                 <button
                   onClick={handleCancel}
                   disabled={busy !== null}
-                  style={{ height: 38, padding: "0 16px", borderRadius: "var(--radius-pill)", border: "none", background: "#c03418", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}
+                  style={{ ...ghostButton, border: "none", background: "#c03418", color: "#fff", fontWeight: 700 }}
                 >
                   {busy === "cancel" ? "cancelando…" : "confirmar cancelamento"}
                 </button>
-                <button
-                  onClick={() => setConfirmCancel(false)}
-                  style={{ height: 38, padding: "0 16px", borderRadius: "var(--radius-pill)", border: "none", background: "transparent", fontSize: 13, cursor: "pointer", color: "var(--color-text-muted)" }}
-                >
+                <button onClick={() => setConfirmCancel(false)} style={{ ...linkButton, textDecoration: "none" }}>
                   voltar
                 </button>
               </>
             ) : (
-              <button
-                onClick={() => setConfirmCancel(true)}
-                style={{ height: 38, padding: "0 16px", borderRadius: "var(--radius-pill)", border: "none", background: "transparent", fontSize: 13, cursor: "pointer", color: "var(--color-text-muted)", textDecoration: "underline", textUnderlineOffset: 3 }}
-              >
+              <button onClick={() => setConfirmCancel(true)} style={linkButton}>
                 cancelar assinatura
               </button>
             )}
@@ -207,62 +210,53 @@ export function AssinaturaClient({
         </Card>
       )}
 
-      {(state === "past_due" || showPending) && (
-        <Card style={{ padding: "18px 20px", marginBottom: 20, border: "1px solid var(--color-orange)" }}>
-          <div style={{ fontSize: 14, fontWeight: 600 }}>
-            {state === "past_due" ? "cobrança em aberto" : "aguardando confirmação do pagamento"}
+      {state === "canceled" && hasCustomer && (
+        <Card style={{ padding: "18px 20px", marginBottom: 20 }}>
+          <div style={{ fontSize: 13, color: "var(--color-text-secondary)" }}>
+            mudou de ideia? reativa e segue no mesmo plano, sem cobrança agora.
           </div>
+          <div style={{ marginTop: 14, display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <PrimaryButton onClick={handleResume} disabled={busy !== null}>
+              {busy === "resume" ? "reativando…" : "reativar assinatura"}
+            </PrimaryButton>
+          </div>
+        </Card>
+      )}
+
+      {state === "past_due" && (
+        <Card style={{ padding: "18px 20px", marginBottom: 20, border: "1px solid var(--color-orange)" }}>
+          <div style={{ fontSize: 14, fontWeight: 600 }}>cobrança em aberto</div>
           <div style={{ marginTop: 4, fontSize: 13, color: "var(--color-text-secondary)" }}>
-            {state === "past_due"
-              ? "paga a fatura pra manter seu acesso — cartão ou Pix."
-              : "se você já pagou, a confirmação chega em instantes."}
+            atualiza o cartão que a gente tenta de novo automaticamente.
           </div>
           <div style={{ marginTop: 14 }}>
             <button
-              onClick={handleRefresh}
+              onClick={handlePortal}
               disabled={busy !== null}
-              style={{ height: 40, padding: "0 18px", borderRadius: "var(--radius-pill)", border: "none", background: "var(--color-orange)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}
+              style={{ ...ghostButton, height: 40, border: "none", background: "var(--color-orange)", color: "#fff", fontWeight: 700 }}
             >
-              {busy === "refresh" ? "verificando…" : "abrir fatura / verificar pagamento"}
+              {busy === "portal" ? "abrindo…" : "atualizar cartão"}
             </button>
           </div>
         </Card>
       )}
 
-      {showPlans && state !== "active" && (
+      {showSubscribe && (
         <>
           <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
             {planCard("monthly")}
             {planCard("yearly")}
           </div>
 
-          {showSubscribe && (
-            <>
-              <div style={{ marginBottom: 16 }}>
-                <div style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text-secondary)", marginBottom: 6 }}>
-                  CPF ou CNPJ (pra emissão da cobrança)
-                </div>
-                <input
-                  value={cpfCnpj}
-                  onChange={(e) => setCpfCnpj(e.target.value)}
-                  placeholder="000.000.000-00"
-                  inputMode="numeric"
-                  style={{ width: "100%", boxSizing: "border-box", height: 46, padding: "0 14px", borderRadius: 10, border: "1px solid var(--color-border-strong)", background: "var(--color-surface-elevated)", fontSize: 14, outline: "none" }}
-                />
-              </div>
-
-              <PrimaryButton onClick={handleSubscribe} disabled={busy !== null}>
-                {busy === "start"
-                  ? "criando assinatura…"
-                  : state === "canceled"
-                    ? "reativar assinatura"
-                    : `assinar plano ${plan === "monthly" ? "mensal" : "anual"}`}
-              </PrimaryButton>
-              <div style={{ marginTop: 10, fontSize: 12, color: "var(--color-text-muted)", textAlign: "center" }}>
-                você paga na página segura do Asaas — cartão de crédito ou Pix. cancela quando quiser.
-              </div>
-            </>
-          )}
+          <PrimaryButton onClick={handleSubscribe} disabled={busy !== null}>
+            {busy === "start" ? "abrindo pagamento…" : `assinar plano ${plan === "monthly" ? "mensal" : "anual"}`}
+          </PrimaryButton>
+          <div style={{ marginTop: 10, fontSize: 12, color: "var(--color-text-muted)", textAlign: "center" }}>
+            {state === "trial" && trialDaysLeft > 2
+              ? "você só é cobrado quando o teste acabar. "
+              : ""}
+            pagamento seguro pelo Stripe, no cartão de crédito. cancela quando quiser.
+          </div>
         </>
       )}
 

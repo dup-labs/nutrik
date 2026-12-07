@@ -71,7 +71,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // /api fica fora: webhook do Asaas e cron autenticam por token próprio
+    // /api fica fora: webhook do Stripe e cron autenticam por token próprio
     "/((?!api|\\.well-known|_next/static|_next/image|favicon.ico|manifest.webmanifest|icons|fonts|icon.png|.*\\.(?:svg|png|jpg|jpeg|gif|webp|otf|woff2?)$).*)",
   ],
 };

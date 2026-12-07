@@ -65,7 +65,8 @@ export default function PrivacidadePage() {
         <LI>
           <B>profissionais:</B> nome, email, telefone, clínica, registro
           profissional (CRN/CREF), apresentação e especialidades; para cobrança,
-          CPF ou CNPJ e dados de pagamento, tratados pelo Asaas.
+          dados de pagamento (cartão e endereço de cobrança), tratados pelo
+          Stripe. o nūtrk não armazena dados de cartão.
         </LI>
         <LI>
           <B>dados técnicos:</B> endereço IP, tipo de dispositivo e navegador, e
@@ -134,7 +135,7 @@ export default function PrivacidadePage() {
         <LI>Supabase: banco de dados, autenticação e armazenamento de fotos.</LI>
         <LI>Vercel: hospedagem do site e do app.</LI>
         <LI>Resend: envio de emails do serviço.</LI>
-        <LI>Asaas: cobrança da assinatura dos profissionais.</LI>
+        <LI>Stripe: cobrança da assinatura dos profissionais.</LI>
         <LI>Google e Apple: login social, se você escolher usá-lo.</LI>
         <LI>
           Firebase Cloud Messaging (Google) e Apple Push Notification service:
