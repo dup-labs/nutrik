@@ -43,11 +43,22 @@ Bundle/package `io.nutrk.app`, time Apple `MVK7V6WAN4`, Expo `@obrunodup/nutrk`,
   `ANDROID_HOME=$HOME/Library/Android/sdk JAVA_HOME=/opt/homebrew/opt/openjdk@21 NUTRK_UPLOAD_STORE=$HOME/.nutrk-keys/upload.jks NUTRK_UPLOAD_PASS="$(cat $HOME/.nutrk-keys/upload.pass)" ./gradlew bundleRelease`
   → `app/build/outputs/bundle/release/app-release.aab`. O Google guarda a chave final (Play App Signing);
   o SHA-256 dela vai em `apps/web/app/.well-known/assetlinks.json/route.ts`. Perdeu a de upload: reset no Console.
-- **iOS**: em `ios/`, `xcodebuild -workspace nutrk.xcworkspace -scheme nutrk -configuration Release
-  -destination 'generic/platform=iOS' -archivePath build/nutrk.xcarchive archive CODE_SIGNING_ALLOWED=NO`,
-  depois `xcodebuild -exportArchive` (`method app-store-connect`, `signingStyle automatic`,
-  `-allowProvisioningUpdates`; `destination upload` envia direto). Conferir no .ipa os entitlements
-  (`aps-environment`, `com.apple.developer.associated-domains`).
+- **iOS** (em `ios/`, depois de `pod install`):
+  1. `xcodebuild -workspace nutrk.xcworkspace -scheme nutrk -configuration Release
+     -destination 'generic/platform=iOS' -archivePath build/nutrk.xcarchive archive CODE_SIGNING_ALLOWED=NO`
+  2. **Obrigatório**: assinar o app do archive com os entitlements, senão o .ipa sai sem push e sem
+     universal links (o archive sem assinatura não embute o `.entitlements`; aconteceu em 2026-12-07):
+     `codesign --force --sign - --entitlements <cópia de nutrk/nutrk.entitlements com aps-environment=production>
+     --generate-entitlement-der build/nutrk.xcarchive/Products/Applications/nutrk.app`
+  3. `xcodebuild -exportArchive` com `method app-store-connect`, `teamID MVK7V6WAN4`, `signingStyle automatic`,
+     `-allowProvisioningUpdates` (a Apple assina na nuvem; a máquina não tem certificado de distribuição).
+     `destination export` pra conferir, `destination upload` envia. Se der "expected results but none
+     were found", é instabilidade da assinatura na nuvem: rode o export de novo.
+  4. Conferir no .ipa: `codesign -d --entitlements :- Payload/nutrk.app` precisa mostrar
+     `aps-environment` e `com.apple.developer.associated-domains`.
+  Archive assinado direto não funciona: sem aparelho cadastrado não há perfil de desenvolvimento, e o
+  Xcode 27 não aceita ad-hoc no build.
 - Build nova pra loja: subir `ios.buildNumber` e `android.versionCode` no `app.json`.
-- Conta de revisão: `review@nutrk.io` (senha em `~/.nutrk-keys/review.pass`), com paciente e profissional de exemplo.
+- Contas de revisão: `review@nutrk.io` (paciente) e `review-pro@nutrk.io` (profissional), senhas em
+  `~/.nutrk-keys/review.pass` e `review-pro.pass`.
 - "Apagar conta" dentro do app (exigência das lojas): Perfil › Configurações (site) e `/excluir-conta`.

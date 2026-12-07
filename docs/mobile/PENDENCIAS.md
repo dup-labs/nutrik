@@ -14,8 +14,8 @@
    teste e modo live. Guardar em `~/.nutrk-keys/stripe-test.key` e `stripe-live.key`.
    Permissões: Products, Prices, Customers, Checkout Sessions, Subscriptions,
    Customer portal, Webhook Endpoints (escrita).
-3. `npm run stripe-setup` em `apps/web` com a chave de teste, depois com a live
-   (`SITE_URL=https://app.nutrk.io WEBHOOK_SECRET_OUT=$HOME/.nutrk-keys/stripe-live-webhook.secret`).
+3. ~~Teste e live~~ feitos em 2026-12-07 (`SKIP_WEBHOOK=1` no teste; webhook de teste vai com
+   `WEBHOOK_URL` = Preview). Segredo do webhook live em `~/.nutrk-keys/stripe-live-webhook.secret`.
 4. Vercel (`nutrk-web`): `STRIPE_SECRET_KEY` e `STRIPE_WEBHOOK_SECRET` (live em
    Production, teste em Preview); apagar `ASAAS_API_KEY`, `ASAAS_BASE_URL`,
    `ASAAS_WEBHOOK_TOKEN`, `FCM_SERVICE_ACCOUNT_JSON`.
@@ -33,13 +33,18 @@
 
 ## Lojas
 
-- **Google Play**: criar o app "nūtrk" no Console da dup.lab → subir o AAB
-  (`apps/mobile/CLAUDE.md`) em **produção** → copiar o SHA-256 da chave de
-  assinatura do Play pra `assetlinks.json` → deploy.
-- **App Store**: criar o app `io.nutrk.app` no App Store Connect → archive +
+- **Google Play**: app criado em 2026-12-07 no Console da dup.lab (conta Google hi@, `u/1`;
+  app id `4974441831357392641`). AAB enviado; SHA-256 da chave do Play já está no
+  `assetlinks.json` (falta o deploy). Conteúdo do app em 2026-12-07: classificação enviada
+  (Livre / PEGI 3), Apps de saúde salvo, Segurança dos dados em rascunho (só envia depois do
+  público-alvo). Faltam: **Detalhes do login** (Dup digita a conta de revisão) → Público-alvo
+  (18+) → enviar Segurança dos dados → Status de comerciante → screenshots → release.
+- **App Store**: app criado em 2026-12-07 ("nūtrk: nutrição e treino", Apple ID
+  `6844283236`, SKU `nutrk-ios`, pt-BR) → archive +
   upload (`apps/mobile/CLAUDE.md`) → enviar pra revisão.
-- Conta de revisão `review@nutrk.io` (paciente e profissional com dados de exemplo,
-  profissional isento de cobrança). Senha em `~/.nutrk-keys/review.pass`.
+- Contas de revisão criadas em 2026-12-07: `review@nutrk.io` (paciente) e
+  `review-pro@nutrk.io` (profissional isento de cobrança), com dados de exemplo.
+  Senhas em `~/.nutrk-keys/review.pass` e `review-pro.pass`.
 - Screenshots (`store/screenshots-spec.md`), textos (`store/listing-ptbr.md`),
   formulários de privacidade (`store/app-store-privacy.md`, `store/play-data-safety.md`,
   `store/play-health-declaration.md`), notas do revisor (`store/review-notes.md`).

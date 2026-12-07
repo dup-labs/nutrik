@@ -90,8 +90,10 @@ const events = [
   'customer.subscription.updated',
   'customer.subscription.deleted',
 ];
-if (site.startsWith('https://')) {
-  const url = `${site}/api/webhooks/stripe`;
+// WEBHOOK_URL troca só o destino do webhook (ex.: URL de Preview no modo teste); SKIP_WEBHOOK=1 pula.
+if (process.env.SKIP_WEBHOOK === '1') console.log('\n(webhook pulado)');
+else if (site.startsWith('https://')) {
+  const url = process.env.WEBHOOK_URL ?? `${site}/api/webhooks/stripe`;
   const hooks = await stripe.webhookEndpoints.list({ limit: 100 });
   const hook = hooks.data.find((h) => h.metadata?.app === APP && h.url === url);
   if (hook) {
