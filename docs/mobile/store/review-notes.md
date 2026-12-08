@@ -6,7 +6,7 @@ Colar nos campos "App Review Information > Notes" (Apple) e "App access" (Google
 
 ## Texto para a Apple (App Review Notes), em inglês
 
-Atualizado em 2026-12-07 para a casca Expo. As credenciais do paciente vão nos campos "Sign-In Information"; a senha do profissional entra no lugar de `<<SENHA_PRO>>` (está em `~/.nutrk-keys/review-pro.pass`). Quem cola a senha é o Dup.
+Atualizado em 2026-12-07 para a casca Expo. As credenciais do paciente vão nos campos "Sign-In Information"; as duas contas usam a mesma senha (`~/.nutrk-keys/review.pass`), então a nota não leva senha. Quem digita a senha nos campos é o Dup.
 
 ```
 Nūtrk is a nutrition, workout and mental wellbeing companion. Patients follow meal and workout plans created by their nutritionist or personal trainer, log meals (optional photo), water, workouts, mood and sleep, chat with their professional and join small invite-only friend groups.
@@ -15,7 +15,7 @@ The app is a native shell (Expo / React Native) around our authenticated web app
 
 DEMO ACCOUNTS (no 2FA, no email confirmation required)
 Patient: the account in the Sign-In Information fields (review@nutrk.io).
-Professional: review-pro@nutrk.io / <<SENHA_PRO>>
+Professional: review-pro@nutrk.io (same password as the patient account)
 The patient is already linked to the professional, has an active meal plan and workout plan, and belongs to a friend group.
 
 HOW TO TEST

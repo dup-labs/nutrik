@@ -59,6 +59,6 @@ Bundle/package `io.nutrk.app`, time Apple `MVK7V6WAN4`, Expo `@obrunodup/nutrk`,
   Archive assinado direto não funciona: sem aparelho cadastrado não há perfil de desenvolvimento, e o
   Xcode 27 não aceita ad-hoc no build.
 - Build nova pra loja: subir `ios.buildNumber` e `android.versionCode` no `app.json`.
-- Contas de revisão: `review@nutrk.io` (paciente) e `review-pro@nutrk.io` (profissional), senhas em
-  `~/.nutrk-keys/review.pass` e `review-pro.pass`.
+- Contas de revisão: `review@nutrk.io` (paciente) e `review-pro@nutrk.io` (profissional), mesma senha nas duas,
+  em `~/.nutrk-keys/review.pass`.
 - "Apagar conta" dentro do app (exigência das lojas): Perfil › Configurações (site) e `/excluir-conta`.

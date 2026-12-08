@@ -37,22 +37,25 @@
   app id `4974441831357392641`). AAB enviado; SHA-256 da chave do Play já está no
   `assetlinks.json` (falta o deploy). Conteúdo do app em 2026-12-07: classificação enviada
   (Livre / PEGI 3), Apps de saúde salvo, Segurança dos dados em rascunho (só envia depois do
-  público-alvo). Faltam: **Detalhes do login** (Dup digita a conta de revisão) → Público-alvo
-  (18+) → enviar Segurança dos dados → Status de comerciante → screenshots → release.
+  público-alvo). Em 2026-12-08: 6 screenshots de telefone (1080×1920) na ficha, rascunho salvo; Detalhes do
+  login com nome, usuário e instruções preenchidos, falta a senha. Faltam: **senha em Detalhes do
+  login** (Dup) → Público-alvo (18+) → enviar Segurança dos dados → Status de comerciante → release.
 - **App Store**: app criado em 2026-12-07 ("nūtrk: nutrição e treino", Apple ID
   `6844283236`, SKU `nutrk-ios`, pt-BR). Feito na noite de 2026-12-07: build 1 na versão 1.0,
   textos da página, subtítulo, categorias (Saúde e fitness / Estilo de vida), direitos de
   conteúdo, classificação **18+** (a Apple exige alinhar com a idade mínima dos termos),
   preço grátis, 174 países (sem China continental), sem Mac e sem Vision Pro, rótulos de
-  privacidade preenchidos. Faltam (Dup): **Publish** dos rótulos de privacidade (é declaração),
-  copyright, contato + login de revisão + nota (texto em `store/review-notes.md`, trocar
-  `<<SENHA_PRO>>`), screenshots, enviar pra revisão.
-- **Rascunhos de screenshots** em `brand/store-screenshots-rascunho/` (6 por loja, Play 1080×2400
-  e iOS 1320×2868), montados com os prints de julho da landing. Mostram "oi, Dup." e podem estar
+  privacidade preenchidos. Em 2026-12-08: copyright salvo e 6 screenshots de iPhone 6,3" (1206×2622) enviados. Faltam
+  (Dup): **Publish** dos rótulos de privacidade; telefone de contato + senha da conta de revisão
+  (a Apple só salva a seção de revisão com tudo junto; nome, e-mail, usuário e nota ficam
+  preenchidos na aba); declaração de dispositivo médico (App Compliance); enviar pra revisão.
+- **Rascunhos de screenshots** em `brand/store-screenshots-rascunho/` (6 por loja; enviados: Play
+  1080×1920 e iOS 1206×2622), montados com os prints de julho da landing. Mostram "oi, Dup." e podem estar
   desatualizados: usar só se o app ainda estiver igual; senão capturar com a conta demo.
 - Contas de revisão criadas em 2026-12-07: `review@nutrk.io` (paciente) e
   `review-pro@nutrk.io` (profissional isento de cobrança), com dados de exemplo.
-  Senhas em `~/.nutrk-keys/review.pass` e `review-pro.pass`.
+  Desde 2026-12-08 as duas usam a mesma senha (`~/.nutrk-keys/review.pass`), pra nota do
+  revisor não precisar levar senha.
 - Screenshots (`store/screenshots-spec.md`), textos (`store/listing-ptbr.md`),
   formulários de privacidade (`store/app-store-privacy.md`, `store/play-data-safety.md`,
   `store/play-health-declaration.md`), notas do revisor (`store/review-notes.md`).
