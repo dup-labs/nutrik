@@ -40,7 +40,7 @@
   público-alvo). Em 2026-12-08: 6 screenshots de telefone (1080×1920) na ficha, rascunho salvo; Detalhes do
   login com nome, usuário e instruções preenchidos, falta a senha. Detalhes do login, Público-alvo
   (18+) e Segurança dos dados concluídos. Status de comerciante (sim, termos em
-  app.nutrk.io/termos) feito; Conteúdo do app sem pendências. Falta: deploy do site → release de produção.
+  app.nutrk.io/termos) feito; Conteúdo do app sem pendências. Em 2026-12-08: site publicado (main 9d73fa1) e versão 1 (1.0.0) **enviada pra revisão** na produção, só Brasil.
 - **App Store**: app criado em 2026-12-07 ("nūtrk: nutrição e treino", Apple ID
   `6844283236`, SKU `nutrk-ios`, pt-BR). Feito na noite de 2026-12-07: build 1 na versão 1.0,
   textos da página, subtítulo, categorias (Saúde e fitness / Estilo de vida), direitos de
@@ -48,8 +48,8 @@
   preço grátis, 174 países (sem China continental), sem Mac e sem Vision Pro, rótulos de
   privacidade preenchidos. Em 2026-12-08: copyright salvo e 6 screenshots de iPhone 6,3" (1206×2622) enviados. Seção de
   revisão salva (contato, login, nota). Privacidade publicada e declarado "não é dispositivo médico"
-  em 2026-12-08. Falta: enviar pra revisão **depois do deploy**.
-- **Bloqueio antes de enviar pra revisão (as duas lojas)**: o site no ar (main) ainda tem a ponte
+  em 2026-12-08. Falta: **Add for Review + Submit** (sessão da Apple expirou; o Dup faz login).
+- ~~Bloqueio antes de enviar pra revisão~~ resolvido com o deploy de 2026-12-08: o site no ar (main) ainda tem a ponte
   do Capacitor. Com a casca Expo, push, login social e a ponte nativa só funcionam depois do deploy
   de `feat/stripe` + `feat/expo`. O revisor veria um app sem os recursos descritos na nota.
 - **Rascunhos de screenshots** em `brand/store-screenshots-rascunho/` (6 por loja; enviados: Play
