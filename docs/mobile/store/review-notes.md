@@ -6,36 +6,38 @@ Colar nos campos "App Review Information > Notes" (Apple) e "App access" (Google
 
 ## Texto para a Apple (App Review Notes), em inglês
 
-```
-Nūtrk is a nutrition, workout and mental wellbeing companion. Patients follow meal and workout plans created by their nutritionist or personal trainer, log meals (optional photo), water, workouts, mood and sleep, chat with their professional and join small friend groups.
+Atualizado em 2026-12-07 para a casca Expo. As credenciais do paciente vão nos campos "Sign-In Information"; a senha do profissional entra no lugar de `<<SENHA_PRO>>` (está em `~/.nutrk-keys/review-pro.pass`). Quem cola a senha é o Dup.
 
-The app is a native shell (Capacitor, WKWebView) that loads our authenticated web app at https://app.nutrk.io, with native features added: push notifications, haptics, native share/external browser, offline screen, deep links (io.nutrk.app://) and Sign in with Apple.
+```
+Nūtrk is a nutrition, workout and mental wellbeing companion. Patients follow meal and workout plans created by their nutritionist or personal trainer, log meals (optional photo), water, workouts, mood and sleep, chat with their professional and join small invite-only friend groups.
+
+The app is a native shell (Expo / React Native) around our authenticated web app at https://app.nutrk.io, with native features: push notifications, haptics, native offline screen with retry, camera/photo picker for meal photos, system browser for external links and OAuth, and deep links (io.nutrk.app://).
 
 DEMO ACCOUNTS (no 2FA, no email confirmation required)
-Patient:       [EMAIL_PACIENTE_DEMO]  /  [SENHA_PACIENTE_DEMO]
-Professional:  [EMAIL_PROFISSIONAL_DEMO]  /  [SENHA_PROFISSIONAL_DEMO]
+Patient: the account in the Sign-In Information fields (review@nutrk.io).
+Professional: review-pro@nutrk.io / <<SENHA_PRO>>
 The patient is already linked to the professional, has an active meal plan and workout plan, and belongs to a friend group.
 
 HOW TO TEST
-1. Sign in as the patient (email/password; Google and Sign in with Apple are also offered). 
-2. Home: daily goals. Meals: open a meal, mark done, optionally attach a photo (camera or library).
-3. Training: open today's workout, log sets/loads. Water and Mind: log water, mood, sleep, breathing.
-4. Chat: message the professional. Friends: open the demo group, see ranking and group chat.
-5. Profile > Settings > Delete account: in-app account deletion (Guideline 5.1.1(v)). Please do NOT delete the demo accounts; a second pair is provided if you need to test deletion: [EMAIL_DEMO_DELETE] / [SENHA_DEMO_DELETE].
+1. Sign in as the patient with email and password.
+2. Home: daily goals. Meals: open a meal, mark it done, optionally attach a photo (camera or library).
+3. Training: open today's workout, log sets and loads. Water and Mind: log water, mood, sleep, breathing.
+4. Chat: message the professional. Friends: open the demo group, see the ranking and the group chat.
+5. Profile > Settings > Delete account: in-app account deletion (Guideline 5.1.1(v)). Please do not delete the demo accounts; to test deletion, sign up with a new email.
 6. Professional account: patients list, plan editing, messages, agenda.
 
 IN-APP PURCHASE / PAYMENTS
-The app offers no in-app purchases and sells nothing to patients; it is free for patients. Professionals (nutritionists/personal trainers) hold a B2B subscription to the professional dashboard, contracted and managed outside the app on our website (billing by Stripe). In the iOS app there is no price, no purchase button, no link and no call to action to buy or to leave the app to pay (Guideline 3.1.1). Professionals who already have an account simply sign in. Per 3.1.3(b)/(c), this is a multiplatform/B2B service where the user already holds an account paid for outside the app. If you consider that insufficient, please tell us exactly what you need and we will adjust before rejecting.
+The app offers no in-app purchases and sells nothing to patients; it is free for patients. Professionals (nutritionists and personal trainers) hold a B2B subscription to the professional dashboard, contracted and managed outside the app on our website. In the iOS app there is no price, no purchase button, no link and no call to action to buy or to leave the app to pay (Guideline 3.1.1). Professionals who already have an account simply sign in (3.1.3(b)). If you consider that insufficient, please tell us what you need and we will adjust.
 
 PRIVACY
-Privacy policy: https://app.nutrk.io/privacidade · Terms: https://app.nutrk.io/termos · Account deletion page: https://app.nutrk.io/excluir-conta
-Health data is typed by the user; we do not use HealthKit. No tracking and no ads (no ATT prompt). Camera/photo access is requested only when attaching a meal photo.
+Privacy policy: https://app.nutrk.io/privacidade · Terms: https://app.nutrk.io/termos · Account deletion: https://app.nutrk.io/excluir-conta
+Health data is typed by the user; we do not use HealthKit. No tracking and no ads (no ATT prompt). Camera and photo access are requested only when attaching a photo.
 
 MEDICAL DISCLAIMER
-Nūtrk does not diagnose, treat or give automated medical advice. Plans are created by licensed professionals (CRN/CREF in Brazil). This is stated in the Terms and listing.
+Nūtrk does not diagnose, treat or give automated medical advice. Plans are created by licensed professionals (CRN/CREF in Brazil). This is stated in the Terms and in the listing.
 
 USER-GENERATED CONTENT (Guideline 1.2)
-Chat exists only between a patient and the professional they linked to by invite code, and inside small invite-only friend groups. [DESCREVER: denunciar/bloquear usuário, filtro, contato de moderação app@nutrk.io, SLA de resposta]. 
+Chat exists only between a patient and the professional they linked to by invite code, and inside small invite-only friend groups. Any message or user can be reported or blocked (long-press a message, or open a member's profile). Blocking closes the chat on both sides and hides the blocked user's content. Reports reach our moderation team at app@nutrk.io and are reviewed within 24 hours. The terms forbid objectionable content.
 
 Contact: app@nutrk.io
 ```
@@ -68,9 +70,9 @@ Push notifications (APNs/FCM), haptics, status bar e safe areas, splash, teclado
 
 ## Checklist de promessas que o revisor vai testar
 
-- [ ] Sign in with Apple funciona no iOS e a conta se vincula/cria no Supabase.
+- [ ] Sign in with Apple: ainda desligado (`NEXT_PUBLIC_APPLE_SIGNIN`); no iPhone só aparece login por e-mail.
 - [ ] Excluir conta dentro do app apaga o usuário de ponta a ponta (5.1.1(v)).
 - [ ] Nenhum preço/CTA de compra no iOS (nem em e-mails de trial dentro do app).
-- [ ] Denunciar/bloquear conteúdo e usuário nas turmas e no chat (1.2). **Ainda não existe no código.**
+- [x] Denunciar/bloquear conteúdo e usuário nas turmas e no chat (1.2): `lib/moderation/` no web.
 - [ ] Links de privacidade e termos abrem dentro do app e no Connect/Console.
 - [ ] Texto de permissão de câmera/fotos em pt-BR e coerente com o uso.

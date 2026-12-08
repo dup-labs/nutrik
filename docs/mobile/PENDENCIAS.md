@@ -40,8 +40,16 @@
   público-alvo). Faltam: **Detalhes do login** (Dup digita a conta de revisão) → Público-alvo
   (18+) → enviar Segurança dos dados → Status de comerciante → screenshots → release.
 - **App Store**: app criado em 2026-12-07 ("nūtrk: nutrição e treino", Apple ID
-  `6844283236`, SKU `nutrk-ios`, pt-BR) → archive +
-  upload (`apps/mobile/CLAUDE.md`) → enviar pra revisão.
+  `6844283236`, SKU `nutrk-ios`, pt-BR). Feito na noite de 2026-12-07: build 1 na versão 1.0,
+  textos da página, subtítulo, categorias (Saúde e fitness / Estilo de vida), direitos de
+  conteúdo, classificação **18+** (a Apple exige alinhar com a idade mínima dos termos),
+  preço grátis, 174 países (sem China continental), sem Mac e sem Vision Pro, rótulos de
+  privacidade preenchidos. Faltam (Dup): **Publish** dos rótulos de privacidade (é declaração),
+  copyright, contato + login de revisão + nota (texto em `store/review-notes.md`, trocar
+  `<<SENHA_PRO>>`), screenshots, enviar pra revisão.
+- **Rascunhos de screenshots** em `brand/store-screenshots-rascunho/` (6 por loja, Play 1080×2400
+  e iOS 1320×2868), montados com os prints de julho da landing. Mostram "oi, Dup." e podem estar
+  desatualizados: usar só se o app ainda estiver igual; senão capturar com a conta demo.
 - Contas de revisão criadas em 2026-12-07: `review@nutrk.io` (paciente) e
   `review-pro@nutrk.io` (profissional isento de cobrança), com dados de exemplo.
   Senhas em `~/.nutrk-keys/review.pass` e `review-pro.pass`.
