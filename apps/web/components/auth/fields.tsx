@@ -150,10 +150,12 @@ export function SocialButtons({ flow, googleLabel = "continuar com Google" }: So
 // NEXT_PUBLIC_APPLE_SIGNIN=1. Obrigatório antes de publicar na App Store,
 // porque o app oferece login com Google (guideline 4.8).
 const APPLE_SIGNIN_ENABLED = process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1";
-// Sem Apple configurado, o app do iPhone fica só com e-mail (como m00d e polr):
-// sem Google lá, a guideline 4.8 não se aplica. Android e web seguem com Google.
-// A classe esconde por CSS (html.is-ios), antes de hidratar.
-const SOCIAL_CLASS = APPLE_SIGNIN_ENABLED ? undefined : "ios-hide";
+// Dentro do app (iOS e Android) o login social fica escondido e sobra só e-mail
+// (como m00d e polr): no iOS por causa da guideline 4.8 sem Apple configurado;
+// no Android porque o retorno io.nutrk.app://auth/callback ainda não está na
+// lista de Redirect URLs do Supabase (2026-12-08). Liberar quando os dois
+// estiverem prontos. A web segue com Google. CSS (html.is-native), antes de hidratar.
+const SOCIAL_CLASS = "native-hide";
 
 export function AppleSignInButton({
   onClick,
