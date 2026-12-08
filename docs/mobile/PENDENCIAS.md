@@ -48,7 +48,7 @@
   preço grátis, 174 países (sem China continental), sem Mac e sem Vision Pro, rótulos de
   privacidade preenchidos. Em 2026-12-08: copyright salvo e 6 screenshots de iPhone 6,3" (1206×2622) enviados. Seção de
   revisão salva (contato, login, nota). Privacidade publicada e declarado "não é dispositivo médico"
-  em 2026-12-08. Falta: **Add for Review + Submit** (sessão da Apple expirou; o Dup faz login).
+  em 2026-12-08. Versão 1.0 **enviada pra revisão** em 2026-12-08 (Waiting for Review).
 - ~~Bloqueio antes de enviar pra revisão~~ resolvido com o deploy de 2026-12-08: o site no ar (main) ainda tem a ponte
   do Capacitor. Com a casca Expo, push, login social e a ponte nativa só funcionam depois do deploy
   de `feat/stripe` + `feat/expo`. O revisor veria um app sem os recursos descritos na nota.
