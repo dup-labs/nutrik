@@ -11,7 +11,7 @@ const link = { color: "var(--color-orange)", fontWeight: 600 } as const;
 
 export default function TermosPage() {
   return (
-    <LegalPage title="termos de uso." version="[DATA DE PUBLICAÇÃO]">
+    <LegalPage title="termos de uso." version="8 de dezembro de 2026">
       <H2>1. o que é o nūtrk</H2>
       <P>
         o nūtrk é um app de nutrição, treino e saúde mental, oferecido por{" "}

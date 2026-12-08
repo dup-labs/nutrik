@@ -64,20 +64,6 @@ export function LegalPage({
         </p>
         <div
           style={{
-            marginTop: 20,
-            padding: "12px 14px",
-            borderRadius: "var(--radius-lg)",
-            background: "var(--color-orange-subtle)",
-            border: "1px solid var(--color-orange-dim)",
-            fontSize: 13,
-            lineHeight: 1.5,
-          }}
-        >
-          minuta em revisão jurídica. os trechos entre colchetes [ASSIM] ainda
-          serão preenchidos com os dados da empresa.
-        </div>
-        <div
-          style={{
             marginTop: 24,
             padding: "8px 22px 24px",
             borderRadius: "var(--radius-xl)",

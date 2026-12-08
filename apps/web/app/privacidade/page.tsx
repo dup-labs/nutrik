@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacidadePage() {
   return (
-    <LegalPage title="política de privacidade." version="[DATA DE PUBLICAÇÃO]">
+    <LegalPage title="política de privacidade." version="8 de dezembro de 2026">
       <H2>1. quem somos</H2>
       <P>
         o nūtrk é um app de nutrição, treino e saúde mental. a controladora dos
@@ -207,7 +207,7 @@ export default function PrivacidadePage() {
 
       <H2>11. encarregado (DPO)</H2>
       <P>
-        encarregado pelo tratamento de dados: <B>[NOME DO ENCARREGADO]</B>,
+        encarregado pelo tratamento de dados: <B>dup.agency</B>,
         contato privacidade@nutrk.io.
       </P>
 
