@@ -28,7 +28,9 @@
 
 ## Supabase Auth (rápido, no painel)
 
-- Redirect URLs: `io.nutrk.app://auth/callback` e `io.nutrk.app://auth/callback**`.
+- Redirect URLs: `io.nutrk.app://auth/callback` e `io.nutrk.app://auth/callback**` (**ainda falta**; precisa login no painel do Supabase).
+  Enquanto isso, desde 2026-12-08 o login social fica escondido dentro do app (iOS e Android), só e-mail.
+  Depois de liberar: voltar `SOCIAL_CLASS` em `apps/web/components/auth/fields.tsx` pra `ios-hide`.
 - Templates de email → `/auth/confirm` com `token_hash` (`auth-setup.md`).
 
 ## Lojas
