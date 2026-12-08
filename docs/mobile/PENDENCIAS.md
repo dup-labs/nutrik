@@ -39,16 +39,16 @@
   (Livre / PEGI 3), Apps de saúde salvo, Segurança dos dados em rascunho (só envia depois do
   público-alvo). Em 2026-12-08: 6 screenshots de telefone (1080×1920) na ficha, rascunho salvo; Detalhes do
   login com nome, usuário e instruções preenchidos, falta a senha. Detalhes do login, Público-alvo
-  (18+) e Segurança dos dados concluídos. Faltam: Status de comerciante (Dup) → deploy do site →
-  release de produção.
+  (18+) e Segurança dos dados concluídos. Status de comerciante (sim, termos em
+  app.nutrk.io/termos) feito; Conteúdo do app sem pendências. Falta: deploy do site → release de produção.
 - **App Store**: app criado em 2026-12-07 ("nūtrk: nutrição e treino", Apple ID
   `6844283236`, SKU `nutrk-ios`, pt-BR). Feito na noite de 2026-12-07: build 1 na versão 1.0,
   textos da página, subtítulo, categorias (Saúde e fitness / Estilo de vida), direitos de
   conteúdo, classificação **18+** (a Apple exige alinhar com a idade mínima dos termos),
   preço grátis, 174 países (sem China continental), sem Mac e sem Vision Pro, rótulos de
   privacidade preenchidos. Em 2026-12-08: copyright salvo e 6 screenshots de iPhone 6,3" (1206×2622) enviados. Seção de
-  revisão salva (contato, login, nota). Faltam (Dup): **Publish** dos rótulos de privacidade;
-  declaração de dispositivo médico (App Compliance); enviar pra revisão **depois do deploy**.
+  revisão salva (contato, login, nota). Privacidade publicada e declarado "não é dispositivo médico"
+  em 2026-12-08. Falta: enviar pra revisão **depois do deploy**.
 - **Bloqueio antes de enviar pra revisão (as duas lojas)**: o site no ar (main) ainda tem a ponte
   do Capacitor. Com a casca Expo, push, login social e a ponte nativa só funcionam depois do deploy
   de `feat/stripe` + `feat/expo`. O revisor veria um app sem os recursos descritos na nota.
